@@ -37,8 +37,11 @@ button:active{transform:translateY(1px);filter:brightness(.92)}
 #ov>div,#help>div{padding:20px 22px;text-align:center;color:var(--ink);animation:pop .2s ease-out;background:var(--card)}
 #ov h2{margin:0 0 10px;font-family:'Orbitron',sans-serif;font-weight:900;font-size:22px;letter-spacing:2px;color:var(--hi2);text-shadow:0 0 12px rgba(255,61,139,.5)}
 #ov p,#fin{margin:0 0 16px;font-size:18px}
-#help>div{max-width:320px;max-height:78vh;overflow:auto;font-size:16px;line-height:1.3;text-align:left;touch-action:pan-y}
+#help>div{max-width:330px;max-height:80vh;overflow:auto;font-size:15px;line-height:1.3;text-align:left;touch-action:pan-y}
 #help p{margin:6px 0}
+#help h4{margin:12px 0 4px;font-family:'Orbitron',sans-serif;font-size:9px;letter-spacing:2px;color:var(--hi3)}
+#help ul{margin:0;padding-left:16px}
+#help li{margin:4px 0}
 .tw{flex:1;margin:0;padding:7px 6px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:2px;font-size:11px;letter-spacing:1px;line-height:1.1;background:var(--panel);color:var(--ink);border:1.5px solid var(--line);box-shadow:0 0 10px rgba(155,61,255,.4)}
 .tw.rdy{background:linear-gradient(180deg,#ffe45e,#ff8a1f);color:#1a1030;border-color:#fff3b0;box-shadow:0 0 14px rgba(255,42,157,.7);animation:rdy 1.4s ease-in-out infinite}
 .tw:disabled{cursor:default}
@@ -99,15 +102,36 @@ button:active{transform:translateY(1px);filter:brightness(.92)}
 <div id="stage"><div id="cw"><canvas id="c" width="360" height="583"></canvas></div></div>
 <div id="tools"><button class="tw" id="t1">⇄ VAIHDA</button><button class="tw" id="t3">≋ RAVISTA</button></div>
 <div id="help"><div><h3 style="margin:0 0 6px;color:var(--hi)">Ohjeet</h3>
-<p><b>Yhdistä:</b> vain Fibonaccin jonon vierekkäiset luvut yhdistyvät: 1+2=3, 2+3=5, 3+5=8… Kaksi samaa ei yhdisty, paitsi 1 ja 1.</p>
-<p><b>Tavoite:</b> kokoa kentälle tavoiteluvun osat yhtä aikaa. Jokainen luku on yksikäsitteisesti sellaisten Fibonaccin lukujen summa, joista mitkään kaksi eivät ole peräkkäin (Zeckendorfin lause). Kymmenen onnistumista vie seuraavalle tasolle. Peräkkäiset onnistumiset antavat lisäpalloja: 2, 3 ja sen jälkeen 4 palloa jokaisesta, myös useammasta samalla pudotuksella. Pudotus ilman onnistumista katkaisee sarjan.</p>
-<p><b>Ketju:</b> yhden pudotuksen aiheuttama yhdistymisketju. Ketjun pituuksilla 3, 5, 8 ja 13 saat lisäpallon.</p>
-<p><b>Erikoispallot:</b> joka 8. pudotettava pallo on erikoispallo, ja sen tyyppi arvotaan kolmesta yhtä todennäköisesti (φ⁻¹ vain, jos kentällä on vähintään 13:n arvoinen pallo, muuten arvotaan φ tai ✿). <b>φ</b> kasvattaa tavallisen pallon arvoa yhden Fibonaccin askeleen, <b>φ⁻¹</b> pienentää sitä yhden askeleen (sarjan ensimmäiseen ykköseen eli punaiseen 1:een se ei vaikuta vaan kimpoaa pois) ja <b>✿</b> synnyttää viisi pientä palloa (1, 1, 2, 3, 5). φ ja φ⁻¹ aktivoituvat osuessaan tavalliseen palloon (φ⁻¹ ei punaiseen 1:een), siemenpallo osuessaan mihin tahansa. Erikoispallo katoaa aktivoituessaan.</p>
-<p><b>Siniset renkaat</b> näyttävät pallot, joihin pudotettava pallo voi yhdistyä.</p>
-<p><b>Supernova</b> ✶: kun 89 ja 144 kohtaavat (tai φ osuu 144:ään), ne yhdistyvät ja antavat 5 palloa.</p>
-<p><b>Apuvälineet</b> (kentän alla): ⇄ Vaihda vaihtaa pudotettavan ja seuraavan pallon, ≋ Ravista ravistaa kentän palloja. Kumpaakin voi käyttää kerran tasoa kohden.</p>
-<p><b>Elämät ♥♥:</b> kun peli päättyy, voit jatkaa samasta kentästä kahdesti. Kenttä tyhjenee ja palloja on vähintään 13.</p>
-<p style="text-align:center;opacity:.7">Napauta sulkeaksesi</p></div></div>
+<h4>Peruspelit</h4>
+<ul>
+<li><b>Pudota</b> pallo ja yhdistä <b>Fibonaccin jonon vierekkäiset luvut</b>: 1+2=3, 2+3=5, 3+5=8… Samat luvut eivät yhdisty (paitsi 1 ja 1).</li>
+<li>Peli päättyy, kun pallot loppuvat tai kasa pysyy punaisen viivan yläpuolella.</li>
+<li><b>Ketju:</b> yhden pudotuksen aiheuttamat yhdistymiset kasvattavat pistekerrointa. Ketjun pituudella 3, 5, 8 ja 13 saat lisäpallon.</li>
+<li><b>Siniset renkaat</b> näyttävät pallot, joihin pudotettava pallo voi yhdistyä.</li>
+</ul>
+<h4>Tavoite</h4>
+<ul>
+<li>Kokoa kentälle tavoiteluvun <b>osat yhtä aikaa</b>. Osat ovat Fibonaccin lukuja, joista mitkään kaksi eivät ole peräkkäin (Zeckendorfin lause), esim. 12 = 8 + 3 + 1.</li>
+<li>10 onnistumista vie seuraavalle tasolle.</li>
+<li><b>Palkinto:</b> 2 palloa jokaista alkavaa kymmentä kohden (1–10 → 2, 11–20 → 4, 21–30 → 6 …).</li>
+<li><b>Sarjabonus:</b> peräkkäisistä onnistumisista +0, +1 ja sen jälkeen +2 palloa jokaisesta. Pudotus ilman onnistumista katkaisee sarjan.</li>
+</ul>
+<h4>Erikoispallot</h4>
+<ul>
+<li>Joka 8. pudotettava pallo on erikoispallo, jonka tyyppi arvotaan. Se katoaa aktivoituessaan.</li>
+<li><b>φ</b> kasvattaa tavallisen pallon arvoa yhden Fibonaccin askeleen.</li>
+<li><b>φ⁻¹</b> pienentää sitä yhden askeleen. Punaiseen 1:een se ei vaikuta vaan kimpoaa pois. Se arvotaan vain, jos kentällä on vähintään 13:n arvoinen pallo (muuten φ tai ✿).</li>
+<li><b>✿</b> synnyttää viisi pientä palloa (1, 1, 2, 3, 5).</li>
+<li>φ ja φ⁻¹ aktivoituvat tavalliseen palloon osuessaan, ✿ mihin tahansa osumaan.</li>
+<li><b>Supernova ✶:</b> 89 ja 144 yhdistyvät (myös φ + 144) ja antavat 5 palloa.</li>
+</ul>
+<h4>Apuvälineet ja varasto</h4>
+<ul>
+<li><b>⇄ Vaihda</b> vaihtaa pudotettavan ja seuraavan pallon, <b>≋ Ravista</b> ravistaa kentän palloja. Kumpaakin voi käyttää kerran tasoa kohden.</li>
+<li><b>♥♥ Elämät:</b> kun peli päättyy, voit jatkaa samasta kentästä kahdesti. Kenttä tyhjenee ja palloja on vähintään 13.</li>
+<li>Palloja voi olla enintään 50. Täysi varasto antaa <b>Kultaisen hetken</b>: pisteet ×2 viideksi pudotukseksi.</li>
+</ul>
+<p style="text-align:center;opacity:.7;margin-top:12px">Napauta sulkeaksesi</p></div></div>
 <div id="start"><div class="sg"><svg id="logo" viewBox="0 0 286 176" aria-hidden="true"><defs><radialGradient id="lg0" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="hsl(0,95%,90%)"/><stop offset=".45" stop-color="hsl(0,85%,66%)"/><stop offset="1" stop-color="hsl(0,85%,44%)"/></radialGradient><radialGradient id="lg1" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="hsl(138,95%,90%)"/><stop offset=".45" stop-color="hsl(138,85%,66%)"/><stop offset="1" stop-color="hsl(138,85%,44%)"/></radialGradient><radialGradient id="lg2" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="hsl(275,95%,90%)"/><stop offset=".45" stop-color="hsl(275,85%,66%)"/><stop offset="1" stop-color="hsl(275,85%,44%)"/></radialGradient><radialGradient id="lg3" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="hsl(53,95%,90%)"/><stop offset=".45" stop-color="hsl(53,85%,66%)"/><stop offset="1" stop-color="hsl(53,85%,44%)"/></radialGradient><radialGradient id="lg4" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="hsl(190,95%,90%)"/><stop offset=".45" stop-color="hsl(190,85%,66%)"/><stop offset="1" stop-color="hsl(190,85%,44%)"/></radialGradient><radialGradient id="lg5" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="hsl(328,95%,90%)"/><stop offset=".45" stop-color="hsl(328,85%,66%)"/><stop offset="1" stop-color="hsl(328,85%,44%)"/></radialGradient></defs><circle cx="11.0" cy="11.0" r="9.5" fill="url(#lg0)" stroke="hsl(0,95%,88%)" stroke-width="1.5"/><ellipse cx="8.15" cy="6.725" rx="3.2300000000000004" ry="1.6150000000000002" transform="rotate(-35 8.15 6.725)" fill="rgba(255,255,255,.35)"/><text x="11.0" y="15.899999999999999" font-size="14" text-anchor="middle" style="font-family:Rajdhani,sans-serif;font-weight:700;fill:#0b0620;stroke:#fff;stroke-width:2.8000000000000003px;paint-order:stroke">1</text><circle cx="33.0" cy="11.0" r="9.5" fill="url(#lg1)" stroke="hsl(138,95%,88%)" stroke-width="1.5"/><ellipse cx="30.15" cy="6.725" rx="3.2300000000000004" ry="1.6150000000000002" transform="rotate(-35 30.15 6.725)" fill="rgba(255,255,255,.35)"/><text x="33.0" y="15.899999999999999" font-size="14" text-anchor="middle" style="font-family:Rajdhani,sans-serif;font-weight:700;fill:#0b0620;stroke:#fff;stroke-width:2.8000000000000003px;paint-order:stroke">1</text><circle cx="22.0" cy="44.0" r="20.5" fill="url(#lg2)" stroke="hsl(275,95%,88%)" stroke-width="1.5"/><ellipse cx="15.850000000000001" cy="34.775" rx="6.970000000000001" ry="3.4850000000000003" transform="rotate(-35 15.850000000000001 34.775)" fill="rgba(255,255,255,.35)"/><text x="22.0" y="52.25125" font-size="23.575" text-anchor="middle" style="font-family:Rajdhani,sans-serif;font-weight:700;fill:#0b0620;stroke:#fff;stroke-width:4.715px;paint-order:stroke">2</text><circle cx="77.0" cy="33.0" r="31.5" fill="url(#lg3)" stroke="hsl(53,95%,88%)" stroke-width="1.5"/><ellipse cx="67.55" cy="18.825" rx="10.71" ry="5.355" transform="rotate(-35 67.55 18.825)" fill="rgba(255,255,255,.35)"/><text x="77.0" y="45.678749999999994" font-size="36.224999999999994" text-anchor="middle" style="font-family:Rajdhani,sans-serif;font-weight:700;fill:#0b0620;stroke:#fff;stroke-width:7.244999999999999px;paint-order:stroke">3</text><circle cx="55.0" cy="121.0" r="53.5" fill="url(#lg4)" stroke="hsl(190,95%,88%)" stroke-width="1.5"/><ellipse cx="38.95" cy="96.925" rx="18.19" ry="9.095" transform="rotate(-35 38.95 96.925)" fill="rgba(255,255,255,.35)"/><text x="55.0" y="142.53375" font-size="61.525" text-anchor="middle" style="font-family:Rajdhani,sans-serif;font-weight:700;fill:#0b0620;stroke:#fff;stroke-width:12.305px;paint-order:stroke">5</text><circle cx="198.0" cy="88.0" r="86.5" fill="url(#lg5)" stroke="hsl(328,95%,88%)" stroke-width="1.5"/><ellipse cx="172.05" cy="49.074999999999996" rx="29.410000000000004" ry="14.705000000000002" transform="rotate(-35 172.05 49.074999999999996)" fill="rgba(255,255,255,.35)"/><text x="198.0" y="122.81625" font-size="99.475" text-anchor="middle" style="font-family:Rajdhani,sans-serif;font-weight:700;fill:#0b0620;stroke:#fff;stroke-width:19.895px;paint-order:stroke">8</text></svg>
 <h1 class="big">FIBOBBLE</h1><div class="tag">PUDOTA · YHDISTÄ · LASKE</div>
 <div class="how"><div><b>1</b><span>Yhdistä Fibonaccin jonon vierekkäiset luvut<br><em>1+2=3 · 2+3=5 · 3+5=8 …</em></span></div>
@@ -250,7 +274,7 @@ function zeck(){ztT++;{let mx=0;for(const b of balls)if(!b.k)mx=Math.max(mx,b.i)
  zh={until:performance.now()+800,rm:rm,N:N};zm='ZECKENDORF!';zmT=60;try{navigator.vibrate&&navigator.vibrate([25,30,50])}catch(e){}if(mus)tgt.forEach((l,j)=>mnote(l+2,j*.2,.12,1.2));else snd(880,.15);return}
 function zfin(){const rm=zh.rm,N=zh.N;zh=null;for(const b of rm){fx.push({x:b.x,y:b.y,t:0,r:b.r,k:3});boom(b.x,b.y,3,rm)}
  balls=balls.filter(b=>!rm.has(b));score+=N*tgt.length*5*(bd?2:1);if(score>best){best=score;try{localStorage.setItem('kk_best',best)}catch(e){}}
- shake=10;zm='ZECKENDORF! +'+N*tgt.length*5*(bd?2:1);zmT=100;if(mus)tgt.forEach((l,j)=>mnote(l+5,0,.1,2.2));else snd(660,.4);zHit=true;zStreak++;{const n=Math.min(4,zStreak+1);zm2='+'+n+' palloa'+(zStreak>1?' · sarja ×'+zStreak:'');zm2T=80;addAmmo(n)}zc++;if(zc>=10){addAmmo(3);giveTools();zc=0;lvl++;score+=100*lvl;obs=buildLevel(lvl);applyTheme();balls=[];fx=[];cool=0;dangerT=0;combo=0;comboT=0;zm='TASO '+lvl+' · '+TH.n;zmT=170;if(mus)[0,2,4,5,7,9].forEach((ix,j)=>mnote(ix+5,j*.09,.11,1.4));else snd(990,.6)}ui();newTarget()}
+ shake=10;zm='ZECKENDORF! +'+N*tgt.length*5*(bd?2:1);zmT=100;if(mus)tgt.forEach((l,j)=>mnote(l+5,0,.1,2.2));else snd(660,.4);zHit=true;zStreak++;{const n=2*Math.ceil(N/10)+Math.min(2,zStreak-1);zm2='+'+n+' palloa'+(zStreak>1?' · sarja ×'+zStreak:'');zm2T=80;addAmmo(n)}zc++;if(zc>=10){addAmmo(3);giveTools();zc=0;lvl++;score+=100*lvl;obs=buildLevel(lvl);applyTheme();balls=[];fx=[];cool=0;dangerT=0;combo=0;comboT=0;zm='TASO '+lvl+' · '+TH.n;zmT=170;if(mus)[0,2,4,5,7,9].forEach((ix,j)=>mnote(ix+5,j*.09,.11,1.4));else snd(990,.6)}ui();newTarget()}
 function burst(){let any=false;for(const b of balls)if(b.pop){any=true;break}if(!any)return;const ps=balls.filter(b=>b.pop);balls=balls.filter(b=>!b.pop);
  for(const p of ps){const cx=Math.max(72,Math.min(W-72,p.x)),cy=Math.max(72,Math.min(H-72,p.y));fx.push({x:p.x,y:p.y,t:0,r:p.r,k:2});shake=Math.max(shake,6);if(mus)for(let k=0;k<5;k++)mnote(Math.floor(((k*PHI)%1)*10),k*.05,.07,.5);else snd(520,.3);
   for(let k=1;k<=5;k++){const a=k*2.399963+p.x,s=1.6*Math.sqrt(k),i=k-1,r=R(i),d=22*Math.sqrt(k);

@@ -100,9 +100,9 @@ button:active{transform:translateY(1px);filter:brightness(.92)}
 <div id="tools"><button class="tw" id="t1">⇄ VAIHDA</button><button class="tw" id="t3">≋ RAVISTA</button></div>
 <div id="help"><div><h3 style="margin:0 0 6px;color:var(--hi)">Ohjeet</h3>
 <p><b>Yhdistä:</b> vain Fibonaccin jonon vierekkäiset luvut yhdistyvät: 1+2=3, 2+3=5, 3+5=8… Kaksi samaa ei yhdisty, paitsi 1 ja 1.</p>
-<p><b>Tavoite:</b> kokoa kentälle tavoiteluvun osat yhtä aikaa. Jokainen luku on yksikäsitteisesti sellaisten Fibonaccin lukujen summa, joista mitkään kaksi eivät ole peräkkäin (Zeckendorfin lause). Kymmenen onnistumista vie seuraavalle tasolle.</p>
+<p><b>Tavoite:</b> kokoa kentälle tavoiteluvun osat yhtä aikaa. Jokainen luku on yksikäsitteisesti sellaisten Fibonaccin lukujen summa, joista mitkään kaksi eivät ole peräkkäin (Zeckendorfin lause). Kymmenen onnistumista vie seuraavalle tasolle. Peräkkäiset onnistumiset antavat lisäpalloja: 2, 3 ja sen jälkeen 4 palloa jokaisesta, myös useammasta samalla pudotuksella. Pudotus ilman onnistumista katkaisee sarjan.</p>
 <p><b>Ketju:</b> yhden pudotuksen aiheuttama yhdistymisketju. Ketjun pituuksilla 3, 5, 8 ja 13 saat lisäpallon.</p>
-<p><b>Erikoispallot:</b> joka 8. pudotettava pallo on erikoispallo, ja sen tyyppi arvotaan kolmesta yhtä todennäköisesti. <b>φ</b> kasvattaa tavallisen pallon arvoa yhden Fibonaccin askeleen, <b>φ⁻¹</b> pienentää sitä yhden askeleen (sarjan ensimmäiseen ykköseen eli punaiseen 1:een se ei vaikuta vaan kimpoaa pois) ja <b>✿</b> synnyttää viisi pientä palloa (1, 1, 2, 3, 5). φ ja φ⁻¹ aktivoituvat osuessaan tavalliseen palloon (φ⁻¹ ei punaiseen 1:een), siemenpallo osuessaan mihin tahansa. Erikoispallo katoaa aktivoituessaan.</p>
+<p><b>Erikoispallot:</b> joka 8. pudotettava pallo on erikoispallo, ja sen tyyppi arvotaan kolmesta yhtä todennäköisesti (φ⁻¹ vain, jos kentällä on vähintään 13:n arvoinen pallo, muuten arvotaan φ tai ✿). <b>φ</b> kasvattaa tavallisen pallon arvoa yhden Fibonaccin askeleen, <b>φ⁻¹</b> pienentää sitä yhden askeleen (sarjan ensimmäiseen ykköseen eli punaiseen 1:een se ei vaikuta vaan kimpoaa pois) ja <b>✿</b> synnyttää viisi pientä palloa (1, 1, 2, 3, 5). φ ja φ⁻¹ aktivoituvat osuessaan tavalliseen palloon (φ⁻¹ ei punaiseen 1:een), siemenpallo osuessaan mihin tahansa. Erikoispallo katoaa aktivoituessaan.</p>
 <p><b>Siniset renkaat</b> näyttävät pallot, joihin pudotettava pallo voi yhdistyä.</p>
 <p><b>Supernova</b> ✶: kun 89 ja 144 kohtaavat (tai φ osuu 144:ään), ne yhdistyvät ja antavat 5 palloa.</p>
 <p><b>Apuvälineet</b> (kentän alla): ⇄ Vaihda vaihtaa pudotettavan ja seuraavan pallon, ≋ Ravista ravistaa kentän palloja. Kumpaakin voi käyttää kerran tasoa kohden.</p>
@@ -114,7 +114,7 @@ button:active{transform:translateY(1px);filter:brightness(.92)}
 <div><b>2</b><span>Kokoa tavoiteluku summana, jossa ei ole kahta peräkkäistä Fibonaccin lukua<br><em>12 = 8 + 3 + 1</em></span></div>
 <div><b>3</b><span>Palloja on rajallisesti. Harkitut ketjut ja supernovat tuovat lisää</span></div></div>
 <button id="go">PELAA</button><button id="hp2" class="sec">OHJEET</button><div id="sb"></div></div></div>
-<div id="ov"><div><h2>Peli ohi</h2><div id="fin"></div><button id="ct" style="display:none;margin-right:8px"></button><button id="rs">Uudestaan</button></div></div>
+<div id="ov"><div><h2>Peli ohi</h2><div id="fin"></div><button id="ct" style="display:none;margin-right:8px"></button><button id="rs">Uudestaan</button><div style="margin-top:6px"><button id="hm" class="sec">Aloitussivu</button></div></div></div>
 <script>
 const W=360,H=583,PHI=(1+Math.sqrt(5))/2,FIB=[1,1,2,3,5,8,13,21,34,55,89,144],MAXI=11,DANGER=H/Math.pow(PHI,3);
 const cv=document.getElementById('c'),g=cv.getContext('2d');
@@ -127,7 +127,7 @@ const T=[{n:'Tasanne',hs:0,tint:['255,215,0','255,215,0'],ob:'#a07818',gv:1,wd:0
 const PAL=[{top:'#12043a',bot:'#2b0a5c',grid:'120,120,255',ob:'#00e5ff',sun:'rgba(255,42,157,.35)'},{top:'#1c0536',bot:'#5a0f5e',grid:'255,60,200',ob:'#ff4fd8',sun:'rgba(0,229,255,.28)'},{top:'#021b2a',bot:'#04456b',grid:'0,229,255',ob:'#3dffb0',sun:'rgba(61,255,176,.3)'},{top:'#2a0a3a',bot:'#7a1747',grid:'255,140,60',ob:'#ffb02e',sun:'rgba(255,122,26,.5)'},{top:'#14052e',bot:'#3b1d8f',grid:'170,110,255',ob:'#c08bff',sun:'rgba(155,61,255,.45)'},{top:'#1f1203',bot:'#5a3306',grid:'255,200,80',ob:'#ffd23f',sun:'rgba(255,228,94,.35)'}];
 function th(n){const t=n<=6?T[n-1]:Object.assign({},T[5],{hs:(300+(n-6)*47)%360,gv:n%2?1.1:.88,wd:n%3==0?.005:0,rot:n%5,tp:n%2?.92:1.05,n:'Auringonkukka '+n}),q=PAL[(n-1)%6];return Object.assign({},t,{pal:q,ob:q.ob})}
 const R=i=>13*Math.pow(PHI,i/4.2),col=i=>'hsl('+((i*137.508+HS)%360)+',70%,58%)';
-let balls,fx,score,best=0,aimX=W/2,cur,nxt,cool,over,dangerT,audio,combo=0,comboT=0,shake=0,tgt=[],zk='',ztT=0,zm='',zmT=0,zh=null,lvl=1,zc=0,obs=[],hl=new Set(),ammo=21,endT=0,zm2='',zm2T=0,tens=0,boostT=0,capped=false,waitT=0,ready=false,chain=0,bd=false,hist=[],HS=0,TH=T[0],tk=0,novas=0,novaRun=0,lives=2,pt=[];let dropN=0,curK=0,nxtK=0;
+let balls,fx,score,best=0,aimX=W/2,cur,nxt,cool,over,dangerT,audio,combo=0,comboT=0,shake=0,tgt=[],zk='',ztT=0,zm='',zmT=0,zh=null,lvl=1,zc=0,obs=[],hl=new Set(),ammo=21,endT=0,zm2='',zm2T=0,tens=0,boostT=0,capped=false,waitT=0,ready=false,chain=0,bd=false,hist=[],HS=0,TH=T[0],tk=0,novas=0,novaRun=0,lives=2,pt=[];let dropN=0,curK=0,nxtK=0,zStreak=0,zHit=false;
 try{best=+localStorage.getItem('kk_best')||0}catch(e){}
 try{novas=+localStorage.getItem('kk_novas')||0}catch(e){}
 function snd(f,d){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),v=audio.createGain();o.frequency.value=f;o.type='sine';v.gain.value=.08;v.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);o.connect(v);v.connect(audio.destination);o.start();o.stop(audio.currentTime+d)}catch(e){}}
@@ -145,9 +145,9 @@ function doSwap(){if(swapC<3||over||zh||ammo<2)return;const oc=cur,ok0=curK;swap
  if(cur==oc&&curK==ok0){let c,t=0;do{c=rnd(nxt)}while(c==oc&&t++<30);if(c==oc)c=(oc+1)%3;cur=c;curK=0}
  swapC=0;swapT=24;const r=R(cur);spark(Math.max(r,Math.min(W-r,aimX)),50,(cur*137.508+HS)%360,12);snd(420,.12);ui()}
 function doShake(){if(skC<6||over||zh||!balls.length)return;skC=0;for(const b of balls){b.vy-=3.5+rand()*3;b.vx+=(rand()-.5)*7;b.age=Math.min(b.age,100)}shake=9;snd(180,.25);zm2='Ravistus!';zm2T=50;ui()}
-function init(){rs=SEED!==null?SEED:(Math.random()*4294967296)>>>0;tk=0;balls=[];fx=[];score=0;ds=0;swapC=3;skC=6;swapT=0;combo=0;comboT=0;shake=0;zmT=0;zh=null;lives=2;ammo=21;endT=0;zm2T=0;tens=0;boostT=0;capped=false;waitT=0;ready=false;chain=0;bd=false;lvl=1;zc=0;obs=buildLevel(1);applyTheme();newTarget();dropN=0;curK=0;nxtK=0;novaRun=0;hist=[];cur=rnd();nxt=rnd(cur);cool=0;over=false;dangerT=0;document.getElementById('ov').style.display='none';ui()}
+function init(){rs=SEED!==null?SEED:(Math.random()*4294967296)>>>0;tk=0;balls=[];fx=[];score=0;ds=0;swapC=3;skC=6;swapT=0;combo=0;comboT=0;shake=0;zmT=0;zh=null;lives=2;ammo=21;endT=0;zm2T=0;tens=0;boostT=0;capped=false;waitT=0;ready=false;chain=0;bd=false;lvl=1;zc=0;obs=buildLevel(1);applyTheme();newTarget();dropN=0;curK=0;nxtK=0;zStreak=0;zHit=false;novaRun=0;hist=[];cur=rnd();nxt=rnd(cur);cool=0;over=false;dangerT=0;document.getElementById('ov').style.display='none';ui()}
 function ui(){toolsUI();document.getElementById('hr').textContent='♥'.repeat(lives)+'♡'.repeat(2-lives);document.getElementById('lv').textContent=lvl;document.getElementById('bs').textContent=best;document.querySelectorAll('#pg i').forEach((e,i)=>e.classList.toggle('on',i<zc))}
-function drop(){if(over||cool>0||zh||ammo<=0||!ready)return;bd=boostT>0;if(bd)boostT--;chain=0;waitT=0;ready=false;const r=R(cur);balls.push({x:Math.max(r,Math.min(W-r,aimX)),y:50,vx:0,vy:0,i:cur,r:r,age:0,k:curK});snd(300,.1);ammo--;capped=false;dropN++;cur=nxt;curK=nxtK;nxt=rnd(curK?undefined:cur);nxtK=(dropN+2)%8==0?1+Math.floor(rand()*3):0;if(nxtK)nxt=2;cool=30;ui()}
+function drop(){if(over||cool>0||zh||ammo<=0||!ready)return;bd=boostT>0;if(bd)boostT--;chain=0;waitT=0;ready=false;if(!zHit)zStreak=0;zHit=false;const r=R(cur);balls.push({x:Math.max(r,Math.min(W-r,aimX)),y:50,vx:0,vy:0,i:cur,r:r,age:0,k:curK});snd(300,.1);ammo--;capped=false;dropN++;cur=nxt;curK=nxtK;nxt=rnd(curK?undefined:cur);{let kk=(dropN+2)%8==0?1+Math.floor(rand()*3):0;if(kk==2&&!balls.some(b=>!b.k&&b.i>=6))kk=rand()<.5?1:3;nxtK=kk}if(nxtK)nxt=2;cool=30;ui()}
 function step(){tk++;
  for(const b of balls){b.vy+=.28*TH.gv;b.vx+=TH.wd*Math.sin(tk/200);b.x+=b.vx;b.y+=b.vy;b.vx*=.995;b.age++;
   if(b.x<b.r){b.x=b.r;b.vx*=-.5}if(b.x>W-b.r){b.x=W-b.r;b.vx*=-.5}
@@ -250,7 +250,7 @@ function zeck(){ztT++;{let mx=0;for(const b of balls)if(!b.k)mx=Math.max(mx,b.i)
  zh={until:performance.now()+800,rm:rm,N:N};zm='ZECKENDORF!';zmT=60;try{navigator.vibrate&&navigator.vibrate([25,30,50])}catch(e){}if(mus)tgt.forEach((l,j)=>mnote(l+2,j*.2,.12,1.2));else snd(880,.15);return}
 function zfin(){const rm=zh.rm,N=zh.N;zh=null;for(const b of rm){fx.push({x:b.x,y:b.y,t:0,r:b.r,k:3});boom(b.x,b.y,3,rm)}
  balls=balls.filter(b=>!rm.has(b));score+=N*tgt.length*5*(bd?2:1);if(score>best){best=score;try{localStorage.setItem('kk_best',best)}catch(e){}}
- shake=10;zm='ZECKENDORF! +'+N*tgt.length*5*(bd?2:1);zmT=100;if(mus)tgt.forEach((l,j)=>mnote(l+5,0,.1,2.2));else snd(660,.4);zm2='+2 palloa';zm2T=80;addAmmo(2);zc++;if(zc>=10){addAmmo(3);giveTools();zc=0;lvl++;score+=100*lvl;obs=buildLevel(lvl);applyTheme();balls=[];fx=[];cool=0;dangerT=0;combo=0;comboT=0;zm='TASO '+lvl+' · '+TH.n;zmT=170;if(mus)[0,2,4,5,7,9].forEach((ix,j)=>mnote(ix+5,j*.09,.11,1.4));else snd(990,.6)}ui();newTarget()}
+ shake=10;zm='ZECKENDORF! +'+N*tgt.length*5*(bd?2:1);zmT=100;if(mus)tgt.forEach((l,j)=>mnote(l+5,0,.1,2.2));else snd(660,.4);zHit=true;zStreak++;{const n=Math.min(4,zStreak+1);zm2='+'+n+' palloa'+(zStreak>1?' · sarja ×'+zStreak:'');zm2T=80;addAmmo(n)}zc++;if(zc>=10){addAmmo(3);giveTools();zc=0;lvl++;score+=100*lvl;obs=buildLevel(lvl);applyTheme();balls=[];fx=[];cool=0;dangerT=0;combo=0;comboT=0;zm='TASO '+lvl+' · '+TH.n;zmT=170;if(mus)[0,2,4,5,7,9].forEach((ix,j)=>mnote(ix+5,j*.09,.11,1.4));else snd(990,.6)}ui();newTarget()}
 function burst(){let any=false;for(const b of balls)if(b.pop){any=true;break}if(!any)return;const ps=balls.filter(b=>b.pop);balls=balls.filter(b=>!b.pop);
  for(const p of ps){const cx=Math.max(72,Math.min(W-72,p.x)),cy=Math.max(72,Math.min(H-72,p.y));fx.push({x:p.x,y:p.y,t:0,r:p.r,k:2});shake=Math.max(shake,6);if(mus)for(let k=0;k<5;k++)mnote(Math.floor(((k*PHI)%1)*10),k*.05,.07,.5);else snd(520,.3);
   for(let k=1;k<=5;k++){const a=k*2.399963+p.x,s=1.6*Math.sqrt(k),i=k-1,r=R(i),d=22*Math.sqrt(k);
@@ -326,9 +326,10 @@ function loop(now){now=now||performance.now();const dt=Math.min(100,now-(lastT||
 function pos(e){const r=cv.getBoundingClientRect();aimX=(e.clientX-r.left)*W/r.width}
 cv.addEventListener('pointerdown',pos);cv.addEventListener('pointermove',pos);cv.addEventListener('pointerup',e=>{pos(e);startMusic();drop()});
 document.getElementById('rs').onclick=()=>{init();startMusic()};
-document.getElementById('ct').onclick=()=>{if(lives<=0)return;lives--;over=false;balls=[];fx=[];ammo=Math.max(ammo,13);endT=0;dangerT=0;cool=0;combo=0;comboT=0;chain=0;zh=null;curK=0;nxtK=0;hist=[];cur=rnd();nxt=rnd(cur);newTarget();document.getElementById('ov').style.display='none';zm='JATKETAAN';zmT=120;zm2='♥ '+lives+' jäljellä · '+ammo+' palloa';zm2T=140;ui();startMusic()};
+document.getElementById('ct').onclick=()=>{if(lives<=0)return;lives--;over=false;balls=[];fx=[];ammo=Math.max(ammo,13);endT=0;dangerT=0;cool=0;combo=0;comboT=0;chain=0;zh=null;zStreak=0;zHit=false;curK=0;nxtK=0;hist=[];cur=rnd();nxt=rnd(cur);newTarget();document.getElementById('ov').style.display='none';zm='JATKETAAN';zmT=120;zm2='♥ '+lives+' jäljellä · '+ammo+' palloa';zm2T=140;ui();startMusic()};
 document.getElementById('t1').onclick=doSwap;document.getElementById('t3').onclick=doShake;
 document.getElementById('th').onclick=()=>{const c=document.documentElement.dataset.theme,dk=c?c=='dark':matchMedia('(prefers-color-scheme:dark)').matches,n=dk?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('kk_theme',n)}catch(e){}};
+document.getElementById('hm').onclick=()=>{document.getElementById('ov').style.display='none';stopMusic();init();started=false;sbU();document.getElementById('start').style.display='flex'};
 document.getElementById('go').onclick=()=>{started=true;document.getElementById('start').style.display='none';startMusic()};
 document.getElementById('hp2').onclick=()=>document.getElementById('hp').click();
 document.getElementById('hp').onclick=()=>{const h=document.getElementById('help');h.style.display=h.style.display=='flex'?'none':'flex'};
@@ -340,6 +341,6 @@ addEventListener('resize',fit);addEventListener('orientationchange',fit);if(wind
 try{document.fonts.load('700 20px "Rajdhani"');document.fonts.load('12px "Orbitron"')}catch(e){}
 fit();
 try{const t=localStorage.getItem('kk_theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
-document.getElementById('sb').textContent=best?'ENNÄTYS '+best+'   ·   ✶ '+novas:'';
+const sbU=()=>{document.getElementById('sb').textContent=best?'ENNÄTYS '+best+'   ·   ✶ '+novas:''};sbU();
 init();loop();
 </script></body></html>
